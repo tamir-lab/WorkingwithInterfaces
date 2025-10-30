@@ -37,7 +37,18 @@ public class Person implements Comparable<Person>{
     @Override
     public int compareTo(Person person) {
         int last = this.lastName.compareTo(person.lastName);
-        return last == 0 ? this.firstName.compareTo(person.firstName) : last;
+        int first = this.firstName.compareTo(person.firstName);
+        int ageCompare = Math.max(this.age, person.age);
+        if (last == 0) {
+            if (first == 0) {
+                if(this.age== person.age)
+                    return 0;
+                else if(this.age>person.age)
+                    return 1;
+                else
+                    return -1;
+            } else return first;
+        } else return last;
     }
 
     @Override
